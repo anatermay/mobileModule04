@@ -83,7 +83,7 @@ class _EntryEditorPageState extends State<EntryEditorPage> {
         // Subimos el nuevo archivo con un nombre basado en el timestamp actual.
         final ref = FirebaseStorage.instance
             .ref()
-            .child('diaries')
+            .child('users')
             .child('${DateTime.now().millisecondsSinceEpoch}.jpg');
 
         await ref.putFile(File(_pickedImage!.path));
