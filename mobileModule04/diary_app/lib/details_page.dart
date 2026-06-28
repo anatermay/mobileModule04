@@ -19,7 +19,7 @@ class DiaryDetailsPage extends StatelessWidget {
     return StreamBuilder<DocumentSnapshot>(
       // Escuchamos solo este documento específico en tiempo real.
       stream: FirebaseFirestore.instance
-          .collection('diaries')
+          .collection('users')
           .doc(doc.id)
           .snapshots(),
       builder: (context, snapshot) {
