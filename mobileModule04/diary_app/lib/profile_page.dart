@@ -82,7 +82,7 @@ class ProfilePage extends StatelessWidget {
       // El cuerpo utiliza un StreamBuilder para escuchar cambios en Firestore en tiempo real.
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
-            .collection('diaries')
+            .collection('users')
             // Solo traemos las notas que pertenecen al usuario actual (Seguridad).
             .where('userId', isEqualTo: user?.uid)
             // Ordenamos por fecha de forma descendente (más recientes primero).
@@ -246,7 +246,7 @@ class ProfilePage extends StatelessWidget {
           TextButton(
             onPressed: () async {
               // 1. Borramos el documento de Firestore.
-              await FirebaseFirestore.instance.collection('diaries').doc(docId).delete();
+              await FirebaseFirestore.instance.collection('users').doc(docId).delete();
               
               // 2. Si la nota tenía una imagen asociada, también la borramos de Storage (Clean up).
               if (imageUrl != null) {
