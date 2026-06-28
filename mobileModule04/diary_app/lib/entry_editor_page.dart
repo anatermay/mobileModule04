@@ -117,10 +117,10 @@ class _EntryEditorPageState extends State<EntryEditorPage> {
       // 3. PERSISTENCIA EN CLOUD FIRESTORE
       if (widget.doc != null) {
         // Actualizamos el documento existente.
-        await FirebaseFirestore.instance.collection('diaries').doc(widget.doc!.id).update(data);
+        await FirebaseFirestore.instance.collection('users').doc(widget.doc!.id).update(data);
       } else {
         // Creamos un nuevo documento en la colección 'diaries'.
-        await FirebaseFirestore.instance.collection('diaries').add(data);
+        await FirebaseFirestore.instance.collection('users').add(data);
       }
 
       if (mounted) Navigator.pop(context);
