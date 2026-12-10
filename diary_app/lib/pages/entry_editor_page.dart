@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:diary_app/models/diary_entry.dart';
 import 'package:diary_app/repositories/diary_repository.dart';

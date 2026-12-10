@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:diary_app/services/auth_service.dart';
 import 'package:diary_app/user_interface/themes_manager.dart';

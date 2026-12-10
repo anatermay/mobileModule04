@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/services/auth_service.dart';
 
 class LoginPage extends StatefulWidget {
