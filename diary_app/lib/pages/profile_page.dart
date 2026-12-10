@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:diary_app/services/auth_service.dart';
-import 'package:diary_app/user_interface/optional_themes/themes_manager.dart';
-import 'package:diary_app/user_interface/optional_themes/theme_controller.dart';
+import 'package:diary_app/user_interface/themes_manager.dart';
+import 'package:diary_app/user_interface/theme_controller.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -27,6 +27,7 @@ class ProfilePage extends StatelessWidget {
 
   Future<void> _signOut(BuildContext context) async {
     try {
+      ThemeController.instance.resetForSignedOut();
       await AuthService().signOut();
     } catch (error) {
       if (!context.mounted) return;
@@ -61,9 +62,22 @@ class ProfilePage extends StatelessWidget {
                       ? const Icon(Icons.check_circle)
                       : const Icon(Icons.circle_outlined),
                   selected: isSelected,
-                  onTap: () {
-                    controller.setTheme(theme);
-                    Navigator.pop(sheetContext);
+                  onTap: () async {
+                    try {
+                      await controller.setTheme(theme);
+
+                      if (!sheetContext.mounted) return;
+
+                      Navigator.pop(sheetContext);
+                    } catch (error) {
+                      if (!context.mounted) return;
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Could not save appearance: $error'),
+                        ),
+                      );
+                    }
                   },
                 );
               }

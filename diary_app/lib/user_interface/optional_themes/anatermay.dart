@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'themes_variables.dart';
+import '../themes_variables.dart';
 
 
 class GazetteColors {

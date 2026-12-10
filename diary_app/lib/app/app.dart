@@ -6,8 +6,8 @@ import 'package:diary_app/services/auth_service.dart';
 import 'package:diary_app/pages/login_page.dart';
 import 'package:diary_app/app/app_shell.dart';
 
-import 'package:diary_app/user_interface/optional_themes/themes_manager.dart';
-import 'package:diary_app/user_interface/optional_themes/theme_controller.dart';
+import 'package:diary_app/user_interface/themes_manager.dart';
+import 'package:diary_app/user_interface/theme_controller.dart';
 
 class DiaryApp extends StatelessWidget {
   const DiaryApp({super.key});

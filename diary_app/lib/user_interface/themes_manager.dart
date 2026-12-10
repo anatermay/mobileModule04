@@ -1,18 +1,18 @@
 
 import 'package:flutter/material.dart';
 
-import 'anatermay.dart';
-import 'aesthetics/darkacademy.dart';
-import 'aesthetics/grimoire.dart';
-import 'aesthetics/minimalist.dart';
-import 'music_groups/blackveilbrides.dart';
-import 'music_groups/imminence.dart';
-import 'music_groups/motionlessinwhite.dart';
-import 'music_groups/nirvana.dart';
-import 'music_groups/pinkfloyd.dart';
-import 'music_groups/spiritbox.dart';
-import 'music_groups/theprettyreckless.dart';
-import 'music_groups/threedaysgrace.dart';
+import 'optional_themes/anatermay.dart';
+import 'optional_themes/aesthetics/darkacademy.dart';
+import 'optional_themes/aesthetics/grimoire.dart';
+import 'optional_themes/aesthetics/minimalist.dart';
+import 'optional_themes/music_groups/blackveilbrides.dart';
+import 'optional_themes/music_groups/imminence.dart';
+import 'optional_themes/music_groups/motionlessinwhite.dart';
+import 'optional_themes/music_groups/nirvana.dart';
+import 'optional_themes/music_groups/pinkfloyd.dart';
+import 'optional_themes/music_groups/spiritbox.dart';
+import 'optional_themes/music_groups/theprettyreckless.dart';
+import 'optional_themes/music_groups/threedaysgrace.dart';
 import 'themes_variables.dart';
 
 enum AvailableThemes {

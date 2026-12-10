@@ -7,8 +7,9 @@ import 'package:diary_app/pages/statistics_page.dart';
 import 'package:diary_app/pages/profile_page.dart';
 
 import 'package:diary_app/services/auth_service.dart';
-import 'package:diary_app/user_interface/optional_themes/themes_manager.dart';
-import 'package:diary_app/user_interface/optional_themes/theme_controller.dart';
+import 'package:diary_app/user_interface/themes_manager.dart';
+import 'package:diary_app/user_interface/theme_controller.dart';
+import 'package:diary_app/pages/entry_editor_page.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -18,22 +19,34 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
+  int _selectedDestination = 0;
   int _selectedIndex = 0;
 
   final ThemeController _themeController = ThemeController.instance;
 
+  @override
+  void initState() {
+    super.initState();
+
+    final user = AuthService().currentUser;
+
+    if (user != null) {
+      _themeController.loadForUser(user.uid);
+    }
+  }
+
   static const List<Widget> _pages = [
+    ProfilePage(),
     DiaryPage(),
     CalendarPage(),
-    StatisticsPage(),
-    ProfilePage(),
+    StatisticsPage()
   ];
 
   static const List<String> _titles = [
+    'My Profile',
     'My Diary',
     'Calendar',
-    'Statistics',
-    'My Profile',
+    'Statistics'
   ];
 
   String _themeName(AvailableThemes theme) {
@@ -81,7 +94,7 @@ class _AppShellState extends State<AppShell> {
                 Expanded(
                   child: ValueListenableBuilder<AvailableThemes>(
                     valueListenable: _themeController.currentTheme,
-                    builder: (context, selectedTheme, child) {
+                    builder: (sheetBuilderContext, selectedTheme, child) {
                       return ListView(
                         children: AvailableThemes.values.map((theme) {
                           final isSelected = theme == selectedTheme;
@@ -97,9 +110,24 @@ class _AppShellState extends State<AppShell> {
                                 ? const Icon(Icons.check)
                                 : null,
                             selected: isSelected,
-                            onTap: () {
-                              _themeController.setTheme(theme);
-                              Navigator.pop(sheetContext);
+                            onTap: () async {
+                              try {
+                                await _themeController.setTheme(theme);
+
+                                if (!mounted) return;
+
+                                if (sheetContext.mounted) {
+                                  Navigator.pop(sheetContext);
+                                }
+                              } catch (error) {
+                                if (!mounted) return;
+
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Could not save appearance: $error'),
+                                  ),
+                                );
+                              }
                             },
                           );
                         }).toList(),
@@ -141,6 +169,7 @@ class _AppShellState extends State<AppShell> {
     if (confirmed != true) return;
 
     try {
+      _themeController.resetForSignedOut();
       await AuthService().signOut();
     } catch (error) {
       if (!mounted) return;
@@ -150,6 +179,24 @@ class _AppShellState extends State<AppShell> {
           content: Text('Could not sign out: $error'),
         ),
       );
+    }
+  }
+
+  Future<void> _openEntryEditor() async {
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const EntryEditorPage(),
+      ),
+    );
+
+    if (!mounted) return;
+
+    if (saved == true) {
+      setState(() {
+        _selectedIndex = 0;
+        _selectedDestination = 0;
+      });
     }
   }
 
@@ -176,17 +223,32 @@ class _AppShellState extends State<AppShell> {
         children: _pages,
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
+        selectedIndex: _selectedDestination,
         onDestinationSelected: (index) {
+          if (index == 2) {
+            _openEntryEditor();
+            return;
+          }
           setState(() {
-            _selectedIndex = index;
+            _selectedDestination = index;
+            _selectedIndex = index > 2 ? index - 1 : index;
           });
         },
         destinations: const [
           NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.menu_book_outlined),
             selectedIcon: Icon(Icons.menu_book),
             label: 'Diary',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.add_outlined),
+            selectedIcon: Icon(Icons.add),
+            label: 'Create',
           ),
           NavigationDestination(
             icon: Icon(Icons.calendar_month_outlined),
@@ -197,11 +259,6 @@ class _AppShellState extends State<AppShell> {
             icon: Icon(Icons.pie_chart_outline),
             selectedIcon: Icon(Icons.pie_chart),
             label: 'Statistics',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
           ),
         ],
       ),
