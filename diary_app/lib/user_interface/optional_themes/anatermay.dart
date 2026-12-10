@@ -1,28 +1,22 @@
 
 import 'package:flutter/material.dart';
+import 'themes_variables.dart';
+
 
 class GazetteColors {
-  // BRAND FOUNDATION
-  static const Color obsidian = Color(0xFF111111);
-  static const Color burgundy = Color(0xFF681D32);
-
-  // METALLIC DETAILS
-  static const Color agedGold = Color(0xFFB49A70);
-  static const Color vintageSilver = Color(0xFFA6A6A6);
-
-  // EDITORIAL SURFACES
-  static const Color antiquePaper = Color(0xFFD5D0C8);
-  static const Color editorialWhite = Color(0xFFF5F5F3);
-
-  // TEXT
-  static const Color primaryText = Color(0xFF111111);
-  static const Color secondaryText = Color(0xFF55514E);
-  static const Color inverseText = Color(0xFFF5F5F3);
-
-  // INTERFACE
-  static const Color divider = Color(0xFFA6A6A6);
-  static const Color subtleSurface = Color(0xFFE5E1DA);
+  static const obsidian = Color(0xFF111014);
+  static const burgundy = Color(0xFF681D32);
+  static const agedGold = Color(0xFFB49A70);
+  static const vintageSilver = Color(0xFFA6A6A6);
+  static const antiquePaper = Color(0xFFD5D0C8);
+  static const editorialWhite = Color(0xFFF5F5F3);
+  static const primaryText = Color(0xFF171416);
+  static const secondaryText = Color(0xFF625B5B);
+  static const inverseText = Color(0xFFF5F5F3);
+  static const divider = Color(0xFFB0A79E);
+  static const subtleSurface = Color(0xFFE5E1DA);
 }
+
 
 class GazetteTypography {
   static const String _editorialFont = 'Cormorant Garamond';
@@ -130,3 +124,32 @@ class GazetteTypography {
     height: 1.4,
   );
 }
+
+// MAIN THEME
+const ThemeVariables mainTheme = ThemeVariables(
+  // COLORS
+  obsidian: GazetteColors.obsidian,
+  burgundy: GazetteColors.burgundy,
+  agedGold: GazetteColors.agedGold,
+  vintageSilver: GazetteColors.vintageSilver,
+  antiquePaper: GazetteColors.antiquePaper,
+  editorialWhite: GazetteColors.editorialWhite,
+  primaryText: GazetteColors.primaryText,
+  secondaryText: GazetteColors.secondaryText,
+  inverseText: GazetteColors.inverseText,
+  divider: GazetteColors.divider,
+  subtleSurface: GazetteColors.subtleSurface,
+
+  // TYPOGRAPHY
+  masthead: GazetteTypography.masthead,
+  headline: GazetteTypography.headline,
+  sectionTitle: GazetteTypography.sectionTitle,
+  editorialDeck: GazetteTypography.editorialDeck,
+  bodyLarge: GazetteTypography.bodyLarge,
+  bodyMedium: GazetteTypography.bodyMedium,
+  bodySecondary: GazetteTypography.bodySecondary,
+  buttonLabel: GazetteTypography.buttonLabel,
+  metadata: GazetteTypography.metadata,
+  issueLabel: GazetteTypography.issueLabel,
+  personalQuote: GazetteTypography.personalQuote,
+);
