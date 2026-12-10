@@ -187,6 +187,10 @@ class ProfilePage extends StatelessWidget {
 
           const Divider(height: 32),
 
+          // Entries preview
+
+          //const Divider(height: 32),
+
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
